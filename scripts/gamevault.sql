@@ -56,3 +56,24 @@ INSERT INTO videojuego (codigo, titulo, plataforma, genero, precio_base, caratul
 ('NEW-004', 'Planet Zoo 2', 'PS4', 'Simulación', 54990, 'default.png', 'Disponible', 'PRV-001', 'Estándar', 6, NULL, NULL);
 INSERT INTO videojuego (codigo, titulo, plataforma, genero, precio_base, caratula, estado, codigo_proveedor, edicion, garantia, condicion, caja_original) VALUES 
 ('USD-003', 'EA Sports FC 26', 'PS5', 'Deportes', 32000, 'default.png', 'Disponible', 'PRV-001', NULL, NULL, 'Excelente', TRUE);
+
+INSERT INTO videojuego (codigo, titulo, plataforma, genero, precio_base, caratula, estado, codigo_proveedor, edicion, garantia, condicion, caja_original) VALUES 
+('NEW-005', 'The Legend of Zelda: Tears of the Kingdom', 'Nintendo Switch', 'Aventura', 64990, 'default.png', 'Disponible', 'PRV-002', 'Estándar', 6, NULL, NULL);
+INSERT INTO videojuego (codigo, titulo, plataforma, genero, precio_base, caratula, estado, codigo_proveedor, edicion, garantia, condicion, caja_original) VALUES 
+('NEW-006', 'Spider-Man 2', 'PS5', 'Accion', 69990, 'default.png', 'Disponible', 'PRV-001', 'Deluxe', 12, NULL, NULL);
+INSERT INTO videojuego (codigo, titulo, plataforma, genero, precio_base, caratula, estado, codigo_proveedor, edicion, garantia, condicion, caja_original) VALUES 
+('NEW-007', 'Halo Infinite', 'Xbox Series X', 'Accion', 49990, 'default.png', 'Disponible', 'PRV-003', 'Coleccionista', 12, NULL, NULL);
+INSERT INTO videojuego (codigo, titulo, plataforma, genero, precio_base, caratula, estado, codigo_proveedor, edicion, garantia, condicion, caja_original) VALUES 
+('NEW-008', 'Mario Kart 8 Deluxe', 'Nintendo Switch', 'Carreras', 59990, 'default.png', 'Reservado', 'PRV-002', 'Estándar', 6, NULL, NULL);
+INSERT INTO videojuego (codigo, titulo, plataforma, genero, precio_base, caratula, estado, codigo_proveedor, edicion, garantia, condicion, caja_original) VALUES 
+('NEW-009', 'God of War Ragnarök', 'PS5', 'Aventura', 64990, 'default.png', 'Disponible', 'PRV-001', 'Estándar', 6, NULL, NULL);
+INSERT INTO videojuego (codigo, titulo, plataforma, genero, precio_base, caratula, estado, codigo_proveedor, edicion, garantia, condicion, caja_original) VALUES 
+('NEW-010', 'Forza Horizon 5', 'Xbox Series X', 'Carreras', 52990, 'default.png', 'Disponible', 'PRV-003', 'Deluxe', 12, NULL, NULL);
+INSERT INTO videojuego (codigo, titulo, plataforma, genero, precio_base, caratula, estado, codigo_proveedor, edicion, garantia, condicion, caja_original) VALUES 
+('USD-004', 'Red Dead Redemption 2', 'PS4', 'Aventura', 29990, 'default.png', 'Disponible', 'PRV-001', NULL, NULL, 'Excelente', TRUE);
+INSERT INTO videojuego (codigo, titulo, plataforma, genero, precio_base, caratula, estado, codigo_proveedor, edicion, garantia, condicion, caja_original) VALUES 
+('USD-005', 'Super Mario Odyssey', 'Nintendo Switch', 'Aventura', 38000, 'default.png', 'Disponible', 'PRV-002', NULL, NULL, 'Buena', TRUE);
+INSERT INTO videojuego (codigo, titulo, plataforma, genero, precio_base, caratula, estado, codigo_proveedor, edicion, garantia, condicion, caja_original) VALUES 
+('USD-006', 'Gears 5', 'Xbox One', 'Accion', 19990, 'default.png', 'Disponible', 'PRV-003', NULL, NULL, 'Buena', FALSE);
+INSERT INTO videojuego (codigo, titulo, plataforma, genero, precio_base, caratula, estado, codigo_proveedor, edicion, garantia, condicion, caja_original) VALUES 
+('USD-007', 'Ghost of Tsushima', 'PS4', 'Accion', 34990, 'default.png', 'Reservado', 'PRV-001', NULL, NULL, 'Excelente', TRUE);
