@@ -1,10 +1,8 @@
 package com.example.gamevault.controller;
 
 import com.example.gamevault.dao.PersistenciaExeption;
-import com.example.gamevault.dao.ProveedorDAO;
-import com.example.gamevault.dao.ProveedorDAOImpl;
-import com.example.gamevault.dao.VideojuegoDAO;
-import com.example.gamevault.dao.VideojuegoDAOImpl;
+import com.example.gamevault.repository.ProveedorRepository;
+import com.example.gamevault.repository.VideojuegoRepository;
 import com.example.gamevault.model.JuegoNuevo;
 import com.example.gamevault.model.JuegoUsado;
 import com.example.gamevault.model.Proveedor;
@@ -26,8 +24,8 @@ import java.util.stream.Collectors;
 
 public class MainController {
 
-    private final ProveedorDAO pdao = new ProveedorDAOImpl();
-    private final VideojuegoDAO vdao = new VideojuegoDAOImpl();
+    private final ProveedorRepository proveedorRepository = new ProveedorRepository();
+    private final VideojuegoRepository videojuegoRepository = new VideojuegoRepository();
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
     private final NumberFormat formatoMoneda = NumberFormat.getCurrencyInstance(LOCALE_CL);
 
@@ -158,10 +156,10 @@ public class MainController {
 
     private void cargarDatos() {
         try {
-            listaProveedores.setAll(pdao.listarTodos());
-            listaJuegos.setAll(vdao.listarTodos());
+            listaProveedores.setAll(proveedorRepository.listarTodos());
+            listaJuegos.setAll(videojuegoRepository.listarTodos());
             actualizarCatalogo();
-            lblMensaje.setText("Datos cargados (" + listaJuegos.size() + " videojuegos, " + listaProveedores.size() + " proveedores).");
+            lblMensaje.setText("Sistema listo: " + listaJuegos.size() + " videojuegos y " + listaProveedores.size() + " proveedores activos.");
         } catch (PersistenciaExeption e) {
             mostrarError("Error de base de datos", e.getMessage());
         }
@@ -180,12 +178,16 @@ public class MainController {
                     return v.getPlataforma().equalsIgnoreCase(plataformaFiltroActual);
                 })
                 .filter(v -> filtroTexto.isEmpty()
+                        || v.getTitulo().toLowerCase().contains(filtroTexto)
                         || v.getCodigo().toLowerCase().contains(filtroTexto)
                         || v.getProveedor().getNombreComercial().toLowerCase().contains(filtroTexto))
                 .collect(Collectors.toList());
 
         if (filtrados.isEmpty()) {
-            vboxCatalogo.getChildren().add(new Label("No hay videojuegos que coincidan con el filtro."));
+            Label lblVacio = new Label("No hay videojuegos que coincidan con los filtros seleccionados.");
+            lblVacio.setStyle("-fx-text-fill: #9CA3AF; -fx-font-style: italic;");
+            lblVacio.setPadding(new Insets(12));
+            vboxCatalogo.getChildren().add(lblVacio);
             return;
         }
 
@@ -220,7 +222,7 @@ public class MainController {
                 throw new IllegalArgumentException("El teléfono del proveedor debe contener exactamente 9 dígitos.");
             }
 
-            pdao.registrar(new Proveedor(cod, nombre, tel));
+            proveedorRepository.registrar(new Proveedor(cod, nombre, tel));
             txtProvCodigo.clear();
             txtProvNombre.clear();
             txtProvTelefono.clear();
@@ -235,7 +237,12 @@ public class MainController {
     protected void onRegistrar() {
         try {
             Videojuego v = construirYValidarVideojuego(true);
-            vdao.registrar(v);
+            boolean existe = listaJuegos.stream()
+                    .anyMatch(item -> item.getCodigo().equalsIgnoreCase(v.getCodigo()));
+            if (existe) {
+                throw new IllegalArgumentException("Ya existe un videojuego registrado con el código " + v.getCodigo() + ".");
+            }
+            videojuegoRepository.registrar(v);
             cargarDatos();
             onLimpiar();
             lblMensaje.setText("Videojuego " + v.getCodigo() + " registrado correctamente.");
@@ -253,7 +260,7 @@ public class MainController {
         }
         try {
             Videojuego v = construirYValidarVideojuego(false);
-            vdao.actualizar(v);
+            videojuegoRepository.actualizar(v);
             cargarDatos();
             onLimpiar();
             lblMensaje.setText("Videojuego " + v.getCodigo() + " actualizado.");
@@ -278,7 +285,7 @@ public class MainController {
         Optional<ButtonType> res = confirm.showAndWait();
         if (res.isPresent() && res.get() == ButtonType.OK) {
             try {
-                vdao.eliminar(seleccionado.getCodigo());
+                videojuegoRepository.eliminar(seleccionado.getCodigo());
                 cargarDatos();
                 onLimpiar();
                 lblMensaje.setText("Videojuego eliminado.");
@@ -363,7 +370,7 @@ public class MainController {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("El precio base debe ser un número válido.");
         }
-        if (precioBase < 1000 || precioBase > 200000) {
+        if (!Double.isFinite(precioBase) || precioBase < 1000 || precioBase > 200000) {
             throw new IllegalArgumentException("El precio base debe estar entre $1.000 y $200.000.");
         }
 
