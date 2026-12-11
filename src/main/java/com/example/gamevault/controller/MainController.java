@@ -89,6 +89,13 @@ public class MainController {
         configurarEventosFormulario();
         configurarCatalogo();
         cargarDatos();
+
+        aplicarEstiloOscuroCombo(cbPlataforma);
+        aplicarEstiloOscuroCombo(cbProveedor);
+        aplicarEstiloOscuroCombo(cbEdicion);
+        aplicarEstiloOscuroCombo(cbGenero);
+        aplicarEstiloOscuroCombo(cbCondicion);
+        aplicarEstiloOscuroCombo(cbEstado);
     }
 
     private void configurarTablas() {
@@ -147,11 +154,25 @@ public class MainController {
     private void configurarCatalogo() {
         txtBuscar.textProperty().addListener((obs, oldVal, newVal) -> actualizarCatalogo());
 
-        btnTodos.setOnAction(e -> { plataformaFiltroActual = "Todos"; actualizarCatalogo(); });
-        btnPS5.setOnAction(e -> { plataformaFiltroActual = "PS5"; actualizarCatalogo(); });
-        btnPS4.setOnAction(e -> { plataformaFiltroActual = "PS4"; actualizarCatalogo(); });
-        btnXbox.setOnAction(e -> { plataformaFiltroActual = "XBOX"; actualizarCatalogo(); });
-        btnNintendo.setOnAction(e -> { plataformaFiltroActual = "Nintendo Switch"; actualizarCatalogo(); });
+        btnTodos.setOnAction(e -> { plataformaFiltroActual = "Todos"; marcarBotonActivo(btnTodos); actualizarCatalogo(); });
+        btnPS5.setOnAction(e -> { plataformaFiltroActual = "PS5"; marcarBotonActivo(btnPS5); actualizarCatalogo(); });
+        btnPS4.setOnAction(e -> { plataformaFiltroActual = "PS4"; marcarBotonActivo(btnPS4); actualizarCatalogo(); });
+        btnXbox.setOnAction(e -> { plataformaFiltroActual = "XBOX"; marcarBotonActivo(btnXbox); actualizarCatalogo(); });
+        btnNintendo.setOnAction(e -> { plataformaFiltroActual = "Nintendo Switch"; marcarBotonActivo(btnNintendo); actualizarCatalogo(); });
+
+        marcarBotonActivo(btnTodos);
+    }
+
+    private void marcarBotonActivo(Button activo) {
+        String estiloInactivo = "-fx-background-color: #2A2F45; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;";
+        String estiloActivo = "-fx-background-color: #3C5CE8; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;";
+
+        Button[] botones = {btnTodos, btnPS5, btnPS4, btnXbox, btnNintendo};
+        for (Button b : botones) {
+            if (b != null) {
+                b.setStyle(b == activo ? estiloActivo : estiloInactivo);
+            }
+        }
     }
 
     private void cargarDatos() {
@@ -408,4 +429,35 @@ public class MainController {
         alert.setContentText(mensaje);
         alert.showAndWait();
     }
+
+    private <T> void aplicarEstiloOscuroCombo(ComboBox<T> combo) {
+        combo.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(T item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(combo.getPromptText());
+                    setStyle("-fx-text-fill: #8E95B2; -fx-background-color: transparent;");
+                } else {
+                    setText(item.toString());
+                    setStyle("-fx-text-fill: white; -fx-background-color: transparent;");
+                }
+            }
+        });
+
+        combo.setCellFactory(lv -> new ListCell<>() {
+            @Override
+            protected void updateItem(T item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                    setStyle("-fx-background-color: #282C40;");
+                } else {
+                    setText(item.toString());
+                    setStyle("-fx-text-fill: white; -fx-background-color: #282C40;");
+                }
+            }
+        });
+    }
+
 }
