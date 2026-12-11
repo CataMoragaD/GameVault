@@ -46,3 +46,7 @@ Incluir historial Git real de ambos integrantes, script SQL, MER y enlace públi
 - Comprobar la instalación de JDK 21.
 - Revisar la conexión a Internet para Maven.
 - Comprobar los registros de la base de datos.
+
+## Credenciales de MySQL
+
+Configurar la variable de entorno GAMEVAULT_DB_PASSWORD con la contraseña local de MySQL antes de ejecutar la aplicación. No almacenar contraseñas en el código fuente.
