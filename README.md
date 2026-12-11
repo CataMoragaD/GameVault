@@ -31,3 +31,18 @@ El MER está en docs/MER_GameVault.svg.
 ## Entrega
 
 Incluir historial Git real de ambos integrantes, script SQL, MER y enlace público del repositorio. No incluir target ni credenciales reales.
+
+## Configuración de la base de datos
+
+1. Iniciar MySQL Server.
+2. Abrir MySQL Workbench.
+3. Ejecutar el script gamevault.sql en una base de pruebas.
+4. Verificar las tablas y los registros.
+5. Revisar los parámetros en ConexionBD.java.
+
+## Solución de problemas
+
+- Verificar las credenciales de MySQL.
+- Comprobar la instalación de JDK 21.
+- Revisar la conexión a Internet para Maven.
+- Comprobar los registros de la base de datos.
