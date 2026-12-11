@@ -159,7 +159,7 @@ public class MainController {
             listaProveedores.setAll(proveedorRepository.listarTodos());
             listaJuegos.setAll(videojuegoRepository.listarTodos());
             actualizarCatalogo();
-            lblMensaje.setText("Datos cargados (" + listaJuegos.size() + " videojuegos, " + listaProveedores.size() + " proveedores).");
+            lblMensaje.setText("Sistema listo: " + listaJuegos.size() + " videojuegos y " + listaProveedores.size() + " proveedores activos.");
         } catch (PersistenciaExeption e) {
             mostrarError("Error de base de datos", e.getMessage());
         }
@@ -184,7 +184,10 @@ public class MainController {
                 .collect(Collectors.toList());
 
         if (filtrados.isEmpty()) {
-            vboxCatalogo.getChildren().add(new Label("No hay videojuegos que coincidan con el filtro."));
+            Label lblVacio = new Label("No hay videojuegos que coincidan con los filtros seleccionados.");
+            lblVacio.setStyle("-fx-text-fill: #9CA3AF; -fx-font-style: italic;");
+            lblVacio.setPadding(new Insets(12));
+            vboxCatalogo.getChildren().add(lblVacio);
             return;
         }
 
@@ -234,6 +237,11 @@ public class MainController {
     protected void onRegistrar() {
         try {
             Videojuego v = construirYValidarVideojuego(true);
+            boolean existe = listaJuegos.stream()
+                    .anyMatch(item -> item.getCodigo().equalsIgnoreCase(v.getCodigo()));
+            if (existe) {
+                throw new IllegalArgumentException("Ya existe un videojuego registrado con el código " + v.getCodigo() + ".");
+            }
             videojuegoRepository.registrar(v);
             cargarDatos();
             onLimpiar();
